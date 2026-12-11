@@ -15,6 +15,10 @@
   copy-pasteable steps rather than executing where possible. When they say
   "one step at a time", give exactly one step and wait.
 
+- Give each command its own fenced code block — never put multiple commands in
+  one block and never append comments/notes inside a code block, since the
+  user copy-pastes blocks verbatim and trailing text breaks them.
+
 - The user manages kubeconfig files themselves (Lens creates copies like
   `~/.kube/local-cluster-*.kubeconfig`). Do not assume `~/.kube/config` is the
   active kubeconfig.
