@@ -1,0 +1,20 @@
+# Global rules
+
+## Command style
+
+- Never write commands containing placeholder secrets/values (e.g. `<PAT>`,
+  `<password>`). Use interactive prompts so the user can paste secrets without
+  them appearing in shell history or the transcript:
+
+  ```bash
+  read -s -p "Label: " VAR && echo
+  some-command --secret "$VAR"
+  ```
+
+- The user prefers running commands themselves in their own terminal; provide
+  copy-pasteable steps rather than executing where possible. When they say
+  "one step at a time", give exactly one step and wait.
+
+- The user manages kubeconfig files themselves (Lens creates copies like
+  `~/.kube/local-cluster-*.kubeconfig`). Do not assume `~/.kube/config` is the
+  active kubeconfig.
