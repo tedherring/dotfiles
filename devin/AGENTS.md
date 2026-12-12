@@ -23,6 +23,15 @@
   `~/.kube/local-cluster-*.kubeconfig`). Do not assume `~/.kube/config` is the
   active kubeconfig.
 
+## Git workflow
+
+- Never commit directly to `main`. Create a branch, commit, push, and open a
+  PR with `gh pr create` — the user reviews and merges. Branch names are
+  free-form (e.g. `vault-tls`, `feat/harbor`).
+- Applies to all repos: platform-gitops, apps-gitops, dotfiles, k8s-gitops.
+- Branch protection isn't available (private repos, free tier) — the PR
+  habit is by convention only.
+
 ## Skills
 
 - New skills go in `~/src/dotfiles/devin/skills/<name>/SKILL.md` (this repo),
