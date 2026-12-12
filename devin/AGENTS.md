@@ -22,3 +22,8 @@
 - The user manages kubeconfig files themselves (Lens creates copies like
   `~/.kube/local-cluster-*.kubeconfig`). Do not assume `~/.kube/config` is the
   active kubeconfig.
+
+## Skills
+
+- New skills go in `~/src/dotfiles/devin/skills/<name>/SKILL.md` (this repo),
+  NOT `.devin/skills/` inside project repos. Commit and push here.
