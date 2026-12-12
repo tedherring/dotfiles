@@ -25,9 +25,11 @@
 
 ## Git workflow
 
-- Never commit directly to `main`. Create a branch, commit, push, and open a
-  PR with `gh pr create` — the user reviews and merges. Branch names are
-  free-form (e.g. `vault-tls`, `feat/harbor`).
+- Make changes in the working tree and discuss them with the user FIRST —
+  do NOT commit or open a PR per edit. The user reviews diffs in their IDE.
+- Commit in logical batches once the user is happy (they'll say "commit",
+  or it's a completed unit of work). Then branch → push → `gh pr create`;
+  the user merges. Branch names are free-form.
 - Applies to all repos: platform-gitops, apps-gitops, dotfiles, k8s-gitops.
 - Branch protection isn't available (private repos, free tier) — the PR
   habit is by convention only.
