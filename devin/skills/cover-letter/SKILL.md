@@ -16,17 +16,17 @@ Ted's resume. Work iteratively: draft → show text → regenerate on feedback.
 
 ## Document store (canonical locations)
 
-All career docs live under `~/Downloads/jobsearch/`:
+Career docs live in the jobsearch repo at `/Users/tedherring/src/jobsearch/`
+(gitignored — never commit them):
 
-- Resume: `~/Downloads/jobsearch/Ted Herring -- Senior Platform Engineer Resume.pdf`
+- Resume: `resume/Ted Herring -- Senior Platform Engineer Resume.pdf`
   — this is the DEFAULT resume; only ask which resume if the user
   explicitly says a different one applies.
-- Cover letters: `~/Downloads/jobsearch/cover-letters/`
-- Fonts: `~/Downloads/jobsearch/fonts/` (Source Sans 3, already downloaded)
+- Cover letters: `cover-letters/`
+- Fonts: `cover-letters/fonts/` (Source Sans 3, already downloaded)
 
 Naming: `YYYY-MM-DD-<company>-<short-slug>.pdf` + matching `.html` source
-saved alongside so wording edits can regenerate the PDF. Move (don't copy)
-any stray artifacts from `~/Downloads` root into `cover-letters/`.
+saved alongside so wording edits can regenerate the PDF.
 
 ## Inputs to confirm first
 
@@ -89,13 +89,13 @@ any stray artifacts from `~/Downloads` root into `cover-letters/`.
 
 ## PDF generation (headless Chrome)
 
-1. Work dir: `~/Downloads/jobsearch/cover-letters/` — write `letter.html`
-   there (or a temp name), fonts already at `~/Downloads/jobsearch/fonts/`
-   so `@font-face` src is `../fonts/SourceSans3.ttf`. Only re-download if
-   missing:
+1. Work dir: `/Users/tedherring/src/jobsearch/cover-letters/` — write
+   `letter.html` there, fonts at `cover-letters/fonts/` so `@font-face`
+   src is `fonts/SourceSans3.ttf`. Only re-download if missing:
 
    ```bash
-   mkdir -p ~/Downloads/jobsearch/fonts && cd ~/Downloads/jobsearch/fonts
+   mkdir -p /Users/tedherring/src/jobsearch/cover-letters/fonts
+   cd /Users/tedherring/src/jobsearch/cover-letters/fonts
    curl -sL -o "SourceSans3.ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
    curl -sL -o "SourceSans3-Italic.ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/SourceSans3-Italic%5Bwght%5D.ttf"
    ```
@@ -103,7 +103,7 @@ any stray artifacts from `~/Downloads` root into `cover-letters/`.
 2. HTML template essentials: `@font-face` for both weights
    (`font-weight: 200 900`), `@page { size: Letter; margin: 0.9in 1in; }`,
    body `font-weight: 300; font-size: 10.5pt; line-height: 1.38`. See
-   `~/Downloads/jobsearch/cover-letters/2026-12-12-elastic-principal-cicd-platform.html`
+   `/Users/tedherring/src/jobsearch/cover-letters/2026-12-12-elastic-principal-cicd-platform.html`
    for a working example — copy it as the starting template for new letters.
 
 3. Print to PDF:
@@ -111,8 +111,8 @@ any stray artifacts from `~/Downloads` root into `cover-letters/`.
    ```bash
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
      --headless --disable-gpu --no-pdf-header-footer \
-     --print-to-pdf="$HOME/Downloads/jobsearch/cover-letters/YYYY-MM-DD-<company>-<slug>.pdf" \
-     "file://$HOME/Downloads/jobsearch/cover-letters/letter.html"
+     --print-to-pdf="/Users/tedherring/src/jobsearch/cover-letters/YYYY-MM-DD-<company>-<slug>.pdf" \
+     "file:///Users/tedherring/src/jobsearch/cover-letters/letter.html"
    ```
 
    (CVDisplayLink errors in output are harmless.)
